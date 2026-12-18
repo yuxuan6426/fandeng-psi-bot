@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "asc-bot-forge.spec.v1",
+  "brand": {
+    "slug": "fandeng-psi-bot",
+    "displayName": "樊登书店月结助手",
+    "version": "1.0.0",
+    "tagline": "分两次完成樊登书店月结，先整理复核底稿，再生成定稿并记录经确认的经验。",
+    "envPrefix": "FANDENG_PSI_BOT",
+    "theme": "linen",
+    "allowedSettingsPages": [
+      "ai",
+      "desktops",
+      "appearance",
+      "app"
+    ]
+  },
+  "upstream": {
+    "repository": "https://github.com/milind-soni/OpenMausBot",
+    "tag": "v0.1.209",
+    "commit": "f70b5515b59a3ca5763fd8e787954f3815398c68"
+  },
+  "deployment": {
+    "mode": "hybrid",
+    "port": 8801,
+    "windowsInstaller": true,
+    "appId": "com.ascbot.fandengpsibot",
+    "online": {
+      "sessionSandbox": true,
+      "requireAuthToken": true,
+      "publicUrl": "",
+      "tenantHeader": "X-Bot-Tenant-Id",
+      "maxSessionIdleHours": 24
+    }
+  },
+  "browser": {
+    "enabled": true,
+    "engine": "chrome",
+    "surface": "pane",
+    "allowMyChrome": false,
+    "personControl": true,
+    "idleTimeoutMinutes": 10,
+    "egress": {
+      "mode": "allow-all",
+      "allowHosts": [],
+      "blockHosts": []
+    }
+  },
+  "features": {
+    "browser": true,
+    "widgets": true,
+    "routines": true,
+    "memory": true,
+    "markdownExport": true,
+    "voice": false,
+    "swarm": true,
+    "hideUpstreamSponsors": true
+  },
+  "providers": {
+    "presets": [
+      "local",
+      "bailian",
+      "siliconflow",
+      "deepseek",
+      "zhipu",
+      "moonshot",
+      "volcengine",
+      "hunyuan",
+      "qianfan",
+      "minimax",
+      "stepfun",
+      "spark",
+      "baichuan"
+    ],
+    "custom": [],
+    "allowCustomOpenAiCompat": true
+  },
+  "ascSuites": [
+    {
+      "name": "fandeng-bookstore-psi",
+      "mode": "vendor",
+      "sourcePath": "../../ASC/suites/fandeng-bookstore-psi",
+      "summary": "分两次完成樊登书店月结，先整理复核底稿，再生成定稿并记录经确认的经验。",
+      "entrypoint": "run-folder.mjs"
+    },
+    {
+      "name": "fandeng-bookstore-psi-learning",
+      "mode": "vendor",
+      "sourcePath": "../../ASC/suites/fandeng-bookstore-psi",
+      "summary": "保存店员确认过的门店经验",
+      "entrypoint": "evolve.mjs"
+    }
+  ],
+  "connectors": [],
+  "team": {
+    "roomName": "樊登书店月结助手月结协作间",
+    "roles": [
+      {
+        "id": "lead",
+        "name": "月结助手",
+        "summary": "用门店熟悉的话语说明进度、汇总结果，并先请店员确认需要人工判断的内容。",
+        "primary": true,
+        "skills": [
+          "fandeng-bookstore-psi",
+          "fandeng-bookstore-psi-learning"
+        ]
+      },
+      {
+        "id": "bookkeeper",
+        "name": "报表整理员",
+        "summary": "按本店月结流程运行内置工具，保留原始资料并说明产出文件位置。",
+        "skills": [
+          "fandeng-bookstore-psi",
+          "fandeng-bookstore-psi-learning"
+        ]
+      },
+      {
+        "id": "reviewer",
+        "name": "核对员",
+        "summary": "整理差异、新品、错价和跨月事项，未经店员确认不写入长期经验。",
+        "skills": [
+          "fandeng-bookstore-psi",
+          "fandeng-bookstore-psi-learning"
+        ]
+      }
+    ]
+  },
+  "toolchain": {
+    "panelTitle": "本次月结进度",
+    "collapsedPrefix": "本次处理步骤",
+    "forbidCopyPatterns": [
+      "烹饪中",
+      "Skill Burger",
+      "正在琢磨",
+      "OpenMausBot",
+      "MausBot"
+    ],
+    "toolLabels": {
+      "workspace_info": "查看资料文件夹",
+      "run_asc_skill": "按本店流程整理月结",
+      "prepare_monthly_close": "检查本月资料",
+      "generate_monthly_outputs": "生成月结文件",
+      "collect_review_items": "整理待核对事项",
+      "save_confirmed_learning": "记住已确认的经验",
+      "agent_browser_open": "打开网页",
+      "agent_browser_click": "点击页面内容",
+      "agent_browser_type": "填写页面内容",
+      "agent_browser_navigate": "打开网页地址",
+      "agent_browser_screenshot": "查看页面",
+      "agent_browser_wait": "等待页面加载"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "fandeng-bookstore-psi",
+  "name": "樊登书店（书野）月结助手月结",
+  "version": "1.0.0",
+  "description": "按本店流程整理当月资料，生成月结结果并说明异常。",
+  "defaultEnabled": true,
+  "triggerTerms": [
+    "樊登书店",
+    "书野月结",
+    "金蝶",
+    "疑似错价",
+    "复核底稿",
+    "改价建议",
+    "出版社折扣"
+  ],
+  "requiredCapabilities": []
+}

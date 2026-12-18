@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.server.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "exclude": [
+    "server/**/*.test.ts",
+    "server/testing",
+    "server/drivers/pi-mcp-extension.ts"
+  ],
+  "include": [
+    "server"
+  ]
+}

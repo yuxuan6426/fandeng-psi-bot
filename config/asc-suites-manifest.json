@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "asc-bot-forge.embedded-suites.v1",
+  "brandSlug": "fandeng-psi-bot",
+  "suiteCount": 2,
+  "suites": [
+    {
+      "name": "fandeng-bookstore-psi",
+      "mode": "vendor",
+      "relativeRoot": "embedded-skills/fandeng-bookstore-psi",
+      "entrypoint": "run-folder.mjs",
+      "summary": "分两次完成樊登书店月结，先整理复核底稿，再生成定稿并记录经确认的经验。",
+      "hasAscCli": true,
+      "hasSkillMd": true,
+      "hasDomainSkill": true,
+      "fileCount": 29,
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 35,
+          "sha256": "1cf035d0bef2609ea79ca97ec0636e4d120005b30dd1d3b96d837520f54b4002"
+        },
+        {
+          "path": ".gitignore",
+          "bytes": 34,
+          "sha256": "fbb61a4e7223c6eae8a7d32bc12f27699685b3bec938fe16d80a826594764228"
+        },
+        {
+          "path": "asc.mjs",
+          "bytes": 5127,
+          "sha256": "92f5bce55bb167ce1b68560cf133619ae2861401b9bac4481716e01cc1a00dd3"
+        },
+        {
+          "path": "domain/adapter.mjs",
+          "bytes": 1302,
+          "sha256": "7a61c994d45beff3e31ca02a1a70fd721a0bad9f7cbf71ac93efedc2799c4e8c"
+        },
+        {
+          "path": "domain/environment.json",
+          "bytes": 262,
+          "sha256": "0088578360c61a9252b93a7f9dbc2cfa477c6a120eeeac39756f3d594f25fda7"
+        },
+        {
+          "path": "domain/fandeng_engine.py",
+          "bytes": 145708,
+          "sha256": "59fce310c6424f2b1d36c471630aa8dc1c1d843ee3d0d5d42d21a6f3af6d81dc"
+        },
+        {
+          "path": "domain/fandeng_rules.json",
+          "bytes": 4040,
+          "sha256": "3565629d40c2b851855fa46d368056b545df761ca2babb41709c8a5a621d6fdb"
+        },
+        {
+          "path": "domain/guide.md",
+          "bytes": 2640,
+          "sha256": "d5b2dae8843f211841394c66805bc1008577290d20902fc3153752b467293baf"
+        },
+        {
+          "path": "domain/okf/fandeng-hitl-workflow.md",
+          "bytes": 3289,
+          "sha256": "b53a9ca1b1ffd0f89250c4bd6e756a78d3a0d65913c4383290e3ae11f828e07f"
+        },
+        {
+          "path": "domain/okf/index.md",
+          "bytes": 621,
+          "sha256": "385080c41566fd55428e24d725f9cde5d1ac9aea79ebc7618e0ca7803ac1037c"
+        },
+        {
+          "path": "domain/okf/kingdee-two-layer-rules.md",
+          "bytes": 2065,
+          "sha256": "0e01d33f63e47edd38b25e9df4f57a097cb9613e0099c003fb1c4bf0e22031aa"
+        },
+        {
+          "path": "domain/psi_common.py",
+          "bytes": 18359,
+          "sha256": "8e9402bed3ab2ed81fc40f6f36ffabc741b0be0334fad296180a091d4d14c613"
+        },
+        {
+          "path": "domain/python.mjs",
+          "bytes": 3242,
+          "sha256": "bf94339658ce48997ae866d849d5f8382671a01771dc2af52332594f757ab8d8"
+        },
+        {
+          "path": "domain/skill.json",
+          "bytes": 659,
+          "sha256": "623cff1717f0d21a45d12bc9ba6239e0f3d4c5a83d955f9db943f90d6aebb525"
+        },
+        {
+          "path": "evolve.mjs",
+          "bytes": 3652,
+          "sha256": "0be289efb8b775e969d0995968b64429cccbf2975e02317b62e01f87c207d7e4"
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 1711,
+          "sha256": "a9c20093e2ac1029040de90e095469c83f174286bbd2657a94b49eaaccc180e3"
+        },
+        {
+          "path": "lib/discovery.mjs",
+          "bytes": 2799,
+          "sha256": "259124faa170955b95adc7cb9b4a138947b08ae44d608d7c6c358c4484b8dfab"
+        },
+        {
+          "path": "lib/env.mjs",
+          "bytes": 4430,
+          "sha256": "1ed07a4135fb03f049e77320e4266d69f7d0821f826e3da5660c112bf433f424"
+        },
+        {
+          "path": "lib/hosts.mjs",
+          "bytes": 2498,
+          "sha256": "9d51420ce61b2013e3dad36bc0beb0111d90265872d80cadbb5cb6b1c98e9ca4"
+        },
+        {
+          "path": "lib/io.mjs",
+          "bytes": 3985,
+          "sha256": "75b12eed49b52c6dd116ec51980a6cf72469f0fb234b2c8902161a4b529fffd8"
+        },
+        {
+          "path": "lib/knowledge.mjs",
+          "bytes": 3125,
+          "sha256": "6cd77ecaa4b6ec018b5aac5eb775dcfa29224f90ed4230ae7f0b590ebeb9ec28"
+        },
+        {
+          "path": "lib/pack.mjs",
+          "bytes": 5467,
+          "sha256": "c026927854eefb1e43a645dae12a4f546dd0346f6d970ca4adc5ff0a99edcc6a"
+        },
+        {
+          "path": "lib/rules.mjs",
+          "bytes": 5814,
+          "sha256": "a00dc6331d8c50c834a26d15f83f5437cee52255e2b6376f08f5b6cf8167270e"
+        },
+        {
+          "path": "lib/task.mjs",
+          "bytes": 4521,
+          "sha256": "76c718a7b142fc41078b2974b8eb5d136063335d79696e3633ebe80ef3758423"
+        },
+        {
+          "path": "package.json",
+          "bytes": 293,
+          "sha256": "6acdfb1bdcbc1152667597833a4ca2eb8aaccf9882332548b3c363a1ab2e0253"
+        },
+        {
+          "path": "repair/SKILL.md",
+          "bytes": 694,
+          "sha256": "eb8151246290ec570935e79377ec6e6bc4fd88e38391581fef21f189b7ba5e34"
+        },
+        {
+          "path": "rules.json",
+          "bytes": 34,
+          "sha256": "0d7dfa78d6df7ea80c354e353b7255483e2b92d49d058b6984fd31302a6ea4fe"
+        },
+        {
+          "path": "run-folder.mjs",
+          "bytes": 7272,
+          "sha256": "0f8cead0f8da5439180a98daa0ec792264c352cefb2d5baf60bc96ccc7a074f2"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 518,
+          "sha256": "951ca1885159d40e172c6d610fa7473fd28b1537073921711d25dc6022c42c67"
+        }
+      ]
+    },
+    {
+      "name": "fandeng-bookstore-psi-learning",
+      "mode": "vendor",
+      "relativeRoot": "embedded-skills/fandeng-bookstore-psi-learning",
+      "entrypoint": "evolve.mjs",
+      "summary": "保存店员确认过的门店经验",
+      "hasAscCli": true,
+      "hasSkillMd": true,
+      "hasDomainSkill": true,
+      "fileCount": 29,
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 35,
+          "sha256": "1cf035d0bef2609ea79ca97ec0636e4d120005b30dd1d3b96d837520f54b4002"
+        },
+        {
+          "path": ".gitignore",
+          "bytes": 34,
+          "sha256": "fbb61a4e7223c6eae8a7d32bc12f27699685b3bec938fe16d80a826594764228"
+        },
+        {
+          "path": "asc.mjs",
+          "bytes": 5127,
+          "sha256": "92f5bce55bb167ce1b68560cf133619ae2861401b9bac4481716e01cc1a00dd3"
+        },
+        {
+          "path": "domain/adapter.mjs",
+          "bytes": 1302,
+          "sha256": "7a61c994d45beff3e31ca02a1a70fd721a0bad9f7cbf71ac93efedc2799c4e8c"
+        },
+        {
+          "path": "domain/environment.json",
+          "bytes": 262,
+          "sha256": "0088578360c61a9252b93a7f9dbc2cfa477c6a120eeeac39756f3d594f25fda7"
+        },
+        {
+          "path": "domain/fandeng_engine.py",
+          "bytes": 145708,
+          "sha256": "59fce310c6424f2b1d36c471630aa8dc1c1d843ee3d0d5d42d21a6f3af6d81dc"
+        },
+        {
+          "path": "domain/fandeng_rules.json",
+          "bytes": 4040,
+          "sha256": "3565629d40c2b851855fa46d368056b545df761ca2babb41709c8a5a621d6fdb"
+        },
+        {
+          "path": "domain/guide.md",
+          "bytes": 2640,
+          "sha256": "d5b2dae8843f211841394c66805bc1008577290d20902fc3153752b467293baf"
+        },
+        {
+          "path": "domain/okf/fandeng-hitl-workflow.md",
+          "bytes": 3289,
+          "sha256": "b53a9ca1b1ffd0f89250c4bd6e756a78d3a0d65913c4383290e3ae11f828e07f"
+        },
+        {
+          "path": "domain/okf/index.md",
+          "bytes": 621,
+          "sha256": "385080c41566fd55428e24d725f9cde5d1ac9aea79ebc7618e0ca7803ac1037c"
+        },
+        {
+          "path": "domain/okf/kingdee-two-layer-rules.md",
+          "bytes": 2065,
+          "sha256": "0e01d33f63e47edd38b25e9df4f57a097cb9613e0099c003fb1c4bf0e22031aa"
+        },
+        {
+          "path": "domain/psi_common.py",
+          "bytes": 18359,
+          "sha256": "8e9402bed3ab2ed81fc40f6f36ffabc741b0be0334fad296180a091d4d14c613"
+        },
+        {
+          "path": "domain/python.mjs",
+          "bytes": 3242,
+          "sha256": "bf94339658ce48997ae866d849d5f8382671a01771dc2af52332594f757ab8d8"
+        },
+        {
+          "path": "domain/skill.json",
+          "bytes": 659,
+          "sha256": "623cff1717f0d21a45d12bc9ba6239e0f3d4c5a83d955f9db943f90d6aebb525"
+        },
+        {
+          "path": "evolve.mjs",
+          "bytes": 3652,
+          "sha256": "0be289efb8b775e969d0995968b64429cccbf2975e02317b62e01f87c207d7e4"
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 1711,
+          "sha256": "a9c20093e2ac1029040de90e095469c83f174286bbd2657a94b49eaaccc180e3"
+        },
+        {
+          "path": "lib/discovery.mjs",
+          "bytes": 2799,
+          "sha256": "259124faa170955b95adc7cb9b4a138947b08ae44d608d7c6c358c4484b8dfab"
+        },
+        {
+          "path": "lib/env.mjs",
+          "bytes": 4430,
+          "sha256": "1ed07a4135fb03f049e77320e4266d69f7d0821f826e3da5660c112bf433f424"
+        },
+        {
+          "path": "lib/hosts.mjs",
+          "bytes": 2498,
+          "sha256": "9d51420ce61b2013e3dad36bc0beb0111d90265872d80cadbb5cb6b1c98e9ca4"
+        },
+        {
+          "path": "lib/io.mjs",
+          "bytes": 3985,
+          "sha256": "75b12eed49b52c6dd116ec51980a6cf72469f0fb234b2c8902161a4b529fffd8"
+        },
+        {
+          "path": "lib/knowledge.mjs",
+          "bytes": 3125,
+          "sha256": "6cd77ecaa4b6ec018b5aac5eb775dcfa29224f90ed4230ae7f0b590ebeb9ec28"
+        },
+        {
+          "path": "lib/pack.mjs",
+          "bytes": 5467,
+          "sha256": "c026927854eefb1e43a645dae12a4f546dd0346f6d970ca4adc5ff0a99edcc6a"
+        },
+        {
+          "path": "lib/rules.mjs",
+          "bytes": 5814,
+          "sha256": "a00dc6331d8c50c834a26d15f83f5437cee52255e2b6376f08f5b6cf8167270e"
+        },
+        {
+          "path": "lib/task.mjs",
+          "bytes": 4521,
+          "sha256": "76c718a7b142fc41078b2974b8eb5d136063335d79696e3633ebe80ef3758423"
+        },
+        {
+          "path": "package.json",
+          "bytes": 293,
+          "sha256": "6acdfb1bdcbc1152667597833a4ca2eb8aaccf9882332548b3c363a1ab2e0253"
+        },
+        {
+          "path": "repair/SKILL.md",
+          "bytes": 694,
+          "sha256": "eb8151246290ec570935e79377ec6e6bc4fd88e38391581fef21f189b7ba5e34"
+        },
+        {
+          "path": "rules.json",
+          "bytes": 34,
+          "sha256": "0d7dfa78d6df7ea80c354e353b7255483e2b92d49d058b6984fd31302a6ea4fe"
+        },
+        {
+          "path": "run-folder.mjs",
+          "bytes": 7272,
+          "sha256": "0f8cead0f8da5439180a98daa0ec792264c352cefb2d5baf60bc96ccc7a074f2"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 518,
+          "sha256": "951ca1885159d40e172c6d610fa7473fd28b1537073921711d25dc6022c42c67"
+        }
+      ]
+    }
+  ]
+}

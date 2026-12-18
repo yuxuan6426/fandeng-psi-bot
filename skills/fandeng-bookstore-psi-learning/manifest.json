@@ -1,0 +1,15 @@
+{
+  "id": "fandeng-bookstore-psi-learning",
+  "name": "保存已确认的月结经验",
+  "version": "1.0.0",
+  "description": "店员看过具体建议并明确确认后，保存可复用的分类、进价或折扣经验。",
+  "defaultEnabled": true,
+  "triggerTerms": [
+    "确认并记住本次经验",
+    "确认保存",
+    "保存新品归类",
+    "记住真实进价",
+    "记住折扣"
+  ],
+  "requiredCapabilities": []
+}

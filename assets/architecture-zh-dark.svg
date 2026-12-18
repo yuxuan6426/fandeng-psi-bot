@@ -1,0 +1,14 @@
+<svg role="img" aria-label="樊登书店月结助手" data-theme="dark" xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+<defs><pattern id="blueprint-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#64748B" opacity=".22"/></pattern></defs>
+<rect width="1200" height="600" fill="#0B1120"/><rect width="1200" height="600" fill="url(#blueprint-grid)"/>
+<text x="70" y="95" fill="#F97316" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18">门店月结工作流</text>
+<text x="70" y="165" fill="#F1F5F9" font-family="Arial, Microsoft YaHei, sans-serif" font-size="40">樊登书店月结助手</text>
+<text x="70" y="220" fill="#F1F5F9" font-family="Arial, Microsoft YaHei, sans-serif" font-size="20">先整理复核底稿，经确认后再生成月结定稿。</text>
+<rect x="80" y="300" width="270" height="150" rx="16" fill="#0B1120" stroke="#64748B"/>
+<text x="115" y="385" fill="#F1F5F9" font-family="Arial, Microsoft YaHei, sans-serif" font-size="22">月结资料</text>
+<path d="M350 375H485M785 375H900" fill="none" stroke="#F97316" stroke-width="4"/>
+<rect x="500" y="280" width="280" height="190" rx="16" fill="#0B1120" stroke="#F97316" stroke-width="3"/>
+<text x="535" y="385" fill="#F1F5F9" font-family="Arial, Microsoft YaHei, sans-serif" font-size="22">复核底稿</text>
+<rect x="915" y="300" width="240" height="150" rx="16" fill="#0B1120" stroke="#64748B"/>
+<text x="945" y="385" fill="#F1F5F9" font-family="Arial, Microsoft YaHei, sans-serif" font-size="22">确认后定稿</text>
+</svg>

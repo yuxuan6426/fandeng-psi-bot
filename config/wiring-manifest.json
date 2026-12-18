@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "asc-bot-forge.wiring.v2",
+  "upstream": {
+    "repository": "https://github.com/milind-soni/OpenMausBot",
+    "tag": "v0.1.209",
+    "commit": "f70b5515b59a3ca5763fd8e787954f3815398c68",
+    "license": "Apache-2.0"
+  },
+  "deploymentMode": "hybrid",
+  "browser": {
+    "enabled": true,
+    "engine": "chrome",
+    "surface": "pane",
+    "allowMyChrome": false,
+    "personControl": true,
+    "idleTimeoutMinutes": 10,
+    "egress": {
+      "mode": "allow-all",
+      "allowHosts": [],
+      "blockHosts": []
+    }
+  },
+  "features": {
+    "browser": true,
+    "widgets": true,
+    "routines": true,
+    "memory": true,
+    "markdownExport": true,
+    "voice": false,
+    "swarm": true,
+    "hideUpstreamSponsors": true
+  },
+  "automatedWirer": "domain/wire-openmausbot.mjs --target <target-repo> --apply",
+  "requiredAnchors": [
+    {
+      "file": "scripts/bundle-server.mjs",
+      "purpose": "Bundle server/bot-workspace-mcp.ts into dist-server for packaged desktop builds."
+    },
+    {
+      "file": "server/drivers/chat-mcp-tools.ts",
+      "purpose": "Wait synchronously for bot_workspace before turn 1 and auto-approve its confined tools."
+    },
+    {
+      "file": "server/index.ts",
+      "purpose": "Seed brand.json + browserEngine defaults, attach per-turn bot_workspace + tenant ID, and mount /api/bot/* routes."
+    },
+    {
+      "file": "src/components/settings/settings-index.ts",
+      "purpose": "Filter visible settings pages via BOT_ALLOWED_SETTINGS_PAGES (keeps ai, desktops/browser, appearance, app)."
+    },
+    {
+      "file": "src/components/settings/pages/AiPage.tsx",
+      "purpose": "Render BotConnectorsPanel and BotModelProviders (1+12 matrix) in product mode."
+    },
+    {
+      "file": "src/components/AdplugOffer.tsx",
+      "purpose": "Suppress upstream sponsor cards when BOT_HIDE_SPONSORS is true."
+    }
+  ],
+  "externalMcpServers": []
+}

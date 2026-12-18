@@ -1,0 +1,265 @@
+import { Blocks, Clapperboard, CreditCard, Mail, PhoneCall, RadioTower, Smartphone, type LucideIcon } from "lucide-react";
+
+import adplugLogo from "@/assets/adplug/logo.png";
+import bubblavLogo from "@/assets/bubblav/logo.png";
+import whopLogo from "@/assets/whop/logo.png";
+import type { LocaleKey } from "@/locales";
+import { googleService } from "../../shared/google-mcp";
+import { POSTIZ_SERVER } from "../../shared/postiz";
+
+export interface HostedMcpApp {
+  /** The card's id (`data-app-tile`) and the name the server is added under (then `-2`, `-3`…): a valid server name. */
+  readonly id: string;
+  /** The service's own name, never translated. */
+  readonly label: string;
+  /** Its official hosted MCP endpoint. A server is this app only at exactly this address, over streamable HTTP. */
+  readonly url: string;
+  /** A service with no browser sign-in takes a key the person pastes, sent as `Authorization: Bearer`; `url` is where
+   * they make one. Without it the card signs in with browser OAuth. */
+  readonly key?: { readonly url: string };
+  /** Its licensed logo, or a neutral lucide glyph when the service publishes none we may ship. */
+  readonly icon: { readonly image: string } | { readonly glyph: LucideIcon };
+  readonly description: LocaleKey;
+  /** What signing in grants, and who owns the service's own approvals. Shown on the card and on the server's row. */
+  readonly notice: LocaleKey;
+  /** Search words besides the label and the description. */
+  readonly keywords: string;
+  /** A paying partner: labelled Partner, and offered in the Apps page's Suggested section. */
+  readonly partner?: true;
+  /** The catalog category the card also shows under, as a word the catalog's own name for it starts with. */
+  readonly category?: string;
+  /** Where someone without an account makes one, linked from the card until it connects. */
+  readonly signUp?: string;
+}
+
+/** AdPlug's tracked sign-up page for this partnership. */
+export const ADPLUG_SIGN_UP = "https://www.adplug.app/?utm_source=MausBot&utm_medium=app&utm_campaign=partnership";
+
+/** The hosted MCP apps with a one-click card in Plugins. Adding one is adding a row: its card, Connect, Disconnect and
+ * Bot access, its row in the MCP list, search, the Connected filter and the count all derive from this table. */
+export const HOSTED_MCP_APPS = [
+  // AdPlug is a partner: its all-platforms card leads the list. AdPlug supplies its logo for its cards
+  // (src/assets/adplug/README.md); each is one of its hosted MCP endpoints, and the others sit at the end of the table.
+  {
+    id: "adplug",
+    label: "AdPlug Ads",
+    partner: true,
+    url: "https://api.adplug.app/mcp",
+    icon: { image: adplugLogo },
+    category: "marketing",
+    signUp: ADPLUG_SIGN_UP,
+    description: "adplug.description",
+    notice: "adplug.notice",
+    keywords: "ppc paid ads advertising ad accounts google ads adwords meta ads facebook ads instagram ads linkedin ads microsoft ads microsoft advertising bing ads reddit ads paid search paid social sem campaigns ad spend budgets roas cpa cpc ctr conversions search terms keywords negative keywords audiences reports agency marketing mcp",
+  },
+  {
+    id: "whop",
+    label: "Whop",
+    url: "https://mcp.whop.com/mcp",
+    icon: { image: whopLogo },
+    description: "whop.description",
+    notice: "whop.notice",
+    keywords: "whop checkout memberships",
+  },
+  {
+    id: "agentcard",
+    label: "Agentcard",
+    url: "https://mcp.agentcard.sh/mcp",
+    // Agentcard's packages are "SEE LICENSE IN LICENSE" and it publishes no logo licence, so a neutral glyph stands in.
+    icon: { glyph: CreditCard },
+    description: "agentcard.description",
+    notice: "agentcard.notice",
+    keywords: "agentcard agent card opencommerce shopping payments buy virtual debit card",
+  },
+  // None of these four publishes a logo licence we have checked, so neutral glyphs stand in.
+  {
+    id: "agentmail",
+    label: "AgentMail",
+    url: "https://mcp.agentmail.to/mcp",
+    icon: { glyph: Mail },
+    description: "agentmail.description",
+    notice: "agentmail.notice",
+    keywords: "agentmail email inbox mail address send reply",
+  },
+  {
+    id: "vapi",
+    label: "Vapi",
+    url: "https://mcp.vapi.ai/mcp",
+    key: { url: "https://dashboard.vapi.ai" },
+    icon: { glyph: PhoneCall },
+    description: "vapi.description",
+    notice: "vapi.notice",
+    keywords: "vapi phone call calls voice dial assistant",
+  },
+  {
+    id: "telnyx",
+    label: "Telnyx",
+    url: "https://api.telnyx.com/v2/mcp",
+    key: { url: "https://portal.telnyx.com/#/api-keys" },
+    icon: { glyph: RadioTower },
+    description: "telnyx.description",
+    notice: "telnyx.notice",
+    keywords: "telnyx phone number numbers sms text call calls international",
+  },
+  {
+    id: "agentphone",
+    label: "AgentPhone",
+    url: "https://mcp.agentphone.ai/mcp",
+    icon: { glyph: Smartphone },
+    description: "agentphone.description",
+    notice: "agentphone.notice",
+    keywords: "agentphone phone number sms text call calls",
+  },
+  {
+    id: "bubblav",
+    label: "BubblaV",
+    url: "https://www.bubblav.com/mcp",
+    icon: { image: bubblavLogo },
+    description: "bubblav.description",
+    notice: "bubblav.notice",
+    keywords: "bubblav chatbot chat widget website customer support service knowledge base conversations leads analytics",
+  },
+  {
+    id: "higgsfield",
+    label: "Higgsfield",
+    url: "https://mcp.higgsfield.ai/mcp",
+    // Higgsfield publishes no logo licence we have checked, so a neutral glyph stands in.
+    icon: { glyph: Clapperboard },
+    description: "higgsfield.description",
+    notice: "higgsfield.notice",
+    keywords: "higgsfield ai image video generate generation picture clip film soul kling seedance",
+  },
+  {
+    id: "composio-connect",
+    label: "Composio Connect",
+    url: "https://connect.composio.dev/mcp",
+    // Composio publishes no logo licence we have checked, so a neutral glyph stands in.
+    icon: { glyph: Blocks },
+    description: "composioConnect.description",
+    notice: "composioConnect.notice",
+    keywords: "composio connect apps mcp oauth google sheets gmail slack github notion trello asana hubspot salesforce",
+  },
+  // AdPlug's single-service endpoints.
+  {
+    id: "adplug-google-ads",
+    label: "AdPlug Google Ads",
+    url: "https://api.adplug.app/mcp/google-ads",
+    icon: { image: adplugLogo },
+    category: "marketing",
+    signUp: ADPLUG_SIGN_UP,
+    description: "adplugGoogleAds.description",
+    notice: "adplugGoogleAds.notice",
+    keywords: "google ads adwords ppc paid search search ads sem performance max pmax shopping ads demand gen display youtube campaigns ad groups keywords search terms negative keywords budgets bidding bids conversions keyword planner keyword research forecast recommendations mcc manager account ad spend roas cpa cpc",
+  },
+  {
+    id: "adplug-linkedin-ads",
+    label: "AdPlug LinkedIn Ads",
+    url: "https://api.adplug.app/mcp/linkedin-ads",
+    icon: { image: adplugLogo },
+    category: "marketing",
+    signUp: ADPLUG_SIGN_UP,
+    description: "adplugLinkedinAds.description",
+    notice: "adplugLinkedinAds.notice",
+    keywords: "linkedin ads linkedin campaign manager b2b ppc paid social sponsored content message ads conversation ads lead gen forms leads campaign groups campaigns ad sets audiences matched audiences targeting retargeting conversions insight tag demographics reach ad library competitor ads",
+  },
+  {
+    id: "adplug-merchant-center",
+    label: "AdPlug Merchant Center",
+    url: "https://api.adplug.app/mcp/google-merchant-center",
+    icon: { image: adplugLogo },
+    category: "marketing",
+    signUp: ADPLUG_SIGN_UP,
+    description: "adplugMerchantCenter.description",
+    notice: "adplugMerchantCenter.notice",
+    keywords: "google merchant center gmc shopping feed product feed products feed audit disapproved products disapprovals item issues gtin free listings google shopping ecommerce price competitiveness best sellers performance max catalog catalogue",
+  },
+  {
+    id: "adplug-search-console",
+    label: "AdPlug Search Console",
+    url: "https://api.adplug.app/mcp/google-search-console",
+    icon: { image: adplugLogo },
+    category: "marketing",
+    signUp: ADPLUG_SIGN_UP,
+    description: "adplugSearchConsole.description",
+    notice: "adplugSearchConsole.notice",
+    keywords: "google search console gsc seo organic search rankings average position clicks impressions ctr queries keywords pages indexing index coverage url inspection sitemaps core web vitals webmaster tools",
+  },
+  {
+    id: "adplug-google-analytics",
+    label: "AdPlug Google Analytics",
+    url: "https://api.adplug.app/mcp/google-analytics",
+    icon: { image: adplugLogo },
+    category: "marketing",
+    signUp: ADPLUG_SIGN_UP,
+    description: "adplugGoogleAnalytics.description",
+    notice: "adplugGoogleAnalytics.notice",
+    keywords: "google analytics ga4 web analytics traffic sessions users engagement landing pages channels sources utm campaigns key events conversions ecommerce revenue funnels realtime ai referrals chatgpt tracking audit",
+  },
+  {
+    id: "adplug-hubspot",
+    label: "AdPlug HubSpot",
+    url: "https://api.adplug.app/mcp/hubspot",
+    icon: { image: adplugLogo },
+    category: "marketing",
+    signUp: ADPLUG_SIGN_UP,
+    description: "adplugHubspot.description",
+    notice: "adplugHubspot.notice",
+    keywords: "hubspot crm contacts companies deals pipelines lifecycle stages lists segments workflows marketing emails reports leads sales revenue portals agency clients",
+  },
+] as const satisfies readonly HostedMcpApp[];
+
+/** A row of the table, with its own literal id. */
+export type HostedApp = (typeof HOSTED_MCP_APPS)[number];
+export type HostedMcpAppId = HostedApp["id"];
+
+/** The partner whose card the Apps page's Suggested section offers. */
+export const PARTNER_APP: HostedApp | undefined = HOSTED_MCP_APPS.find((app) => "partner" in app);
+
+export type HostedConnections = Readonly<Record<HostedMcpAppId, boolean>>;
+
+interface ServerAddress { type?: string; url?: string }
+
+/** The hosted app this server is, by exact address: type "http", https, the app's origin, its path with or without a
+ * trailing slash, no query, hash or userinfo. A look-alike host or a URL carrying a key is never branded. */
+export function hostedMcpApp(server: ServerAddress): HostedApp | undefined {
+  if (server.type !== "http" || !server.url) return undefined;
+  let address: URL;
+  try { address = new URL(server.url); } catch { return undefined; }
+  if (address.search || address.hash || address.username || address.password) return undefined;
+  return HOSTED_MCP_APPS.find((app) => {
+    const own = new URL(app.url);
+    return address.origin === own.origin && (address.pathname === own.pathname || address.pathname === `${own.pathname}/`);
+  });
+}
+
+/** `whop`, then `whop-2`, `whop-3`…: never an existing server's name. */
+export function hostedServerName(app: HostedMcpApp, servers: ReadonlyArray<{ name: string }>): string {
+  const names = new Set(servers.map((server) => server.name));
+  let name: string = app.id;
+  for (let suffix = 2; names.has(name); suffix++) name = `${app.id}-${suffix}`;
+  return name;
+}
+
+export const HOSTED_KEY_HEADER = "Authorization";
+
+/** The one rule for "connected", shared by the cards, the Connected filter and the count: the server is on and signed
+ * in, or for a key app, on and holding its key. */
+export function hostedConnections(
+  servers: ReadonlyArray<ServerAddress & { enabled: boolean; auth?: "signed-in" | "needs-sign-in"; headerKeys?: readonly string[] }>,
+): HostedConnections {
+  const holdsKey = (server: (typeof servers)[number]) => server.headerKeys?.some((name) => name.toLowerCase() === HOSTED_KEY_HEADER.toLowerCase()) === true;
+  return Object.fromEntries(HOSTED_MCP_APPS.map((app) => [
+    app.id,
+    servers.some((server) => hostedMcpApp(server) === app && server.enabled && ("key" in app ? holdsKey(server) : server.auth === "signed-in")),
+  ])) as HostedConnections;
+}
+
+/** A server of the person's own: a hosted app's, Postiz's and the Google services show as their own cards instead. */
+export function ownMcpServer(server: ServerAddress & { name: string }): boolean {
+  return server.url === undefined || !(hostedMcpApp(server) || server.name === POSTIZ_SERVER || googleService(server.name, server.url));
+}
+
+/** The one rule for "connected" for such a server: on, and signed in if it takes a sign-in. */
+export function mcpServerConnected(server: { enabled: boolean; auth?: "signed-in" | "needs-sign-in" }): boolean {
+  return server.enabled && server.auth !== "needs-sign-in";
+}

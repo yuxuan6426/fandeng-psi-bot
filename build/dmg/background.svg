@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440">
+<defs>
+  <!-- One calm mid-tone field. Finder writes the two names in black in Light appearance and in white in Dark, so the
+       colour behind them (y 270 to 295) stays near relative luminance 0.18, where both reach 4.5:1. -->
+  <linearGradient id="g-field" x1="0" y1="0" x2="0" y2="440" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#7C77B6"/><stop offset="1" stop-color="#706BA9"/>
+  </linearGradient>
+  <linearGradient id="g-arrow" x1="300" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.15"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.9"/>
+  </linearGradient>
+</defs>
+<!-- Finder draws the two icons (112 pt, centred at 180,206 and 540,206); this is only the field and the arrow between them. -->
+<rect width="720" height="440" fill="url(#g-field)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+  <path d="M300 206H420" stroke="url(#g-arrow)"/>
+  <path d="M407 193L421 206L407 219" stroke="#FFFFFF" stroke-opacity="0.9"/>
+</g>
+</svg>

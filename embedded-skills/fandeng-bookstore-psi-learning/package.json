@@ -1,0 +1,14 @@
+{
+  "name": "fandeng-bookstore-psi",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "audit": "node asc.mjs audit",
+    "pulse": "node asc.mjs pulse",
+    "run-folder": "node run-folder.mjs",
+    "evolve": "node evolve.mjs"
+  }
+}
